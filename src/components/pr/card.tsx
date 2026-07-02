@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { CalendarDays, ChevronRight, FolderGit2, MessageSquareText, UserRound } from "lucide-react";
+import {
+  CalendarDays,
+  ChevronRight,
+  FolderGit2,
+  MessageSquareText,
+  UserRound,
+} from "lucide-react";
 import { TriageBadge } from "@/components/pr/badge";
 import type { PullRequest } from "@/types/index";
 
@@ -9,12 +15,12 @@ type CardProps = {
 
 export function Card({ pullRequest }: CardProps) {
   const href = `/pr/${pullRequest.owner}/${pullRequest.repo}/pulls/${pullRequest.number}`;
-  const createdAtText = new Intl.DateTimeFormat("zh-TW", {
+  const updatedAtText = new Intl.DateTimeFormat("zh-TW", {
     month: "short",
     day: "numeric",
     hour: "2-digit",
     minute: "2-digit",
-  }).format(new Date(pullRequest.createdAt));
+  }).format(new Date(pullRequest.updatedAt));
 
   return (
     <Link
@@ -57,7 +63,7 @@ export function Card({ pullRequest }: CardProps) {
 
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1.5">
               <CalendarDays className="h-4 w-4 shrink-0 text-accent" />
-              <span>{createdAtText}</span>
+              <span>更新於 {updatedAtText}</span>
             </span>
           </div>
         </div>
@@ -72,7 +78,7 @@ export function Card({ pullRequest }: CardProps) {
             </div>
 
             <div className="rounded-2xl border border-border bg-background px-3 py-3">
-              <p className="text-xs font-medium text-muted">Comments</p>
+              <p className="text-xs font-medium text-muted">Activity</p>
               <p className="mt-1 text-lg font-semibold tracking-tight text-foreground">
                 {pullRequest.commentCount}
               </p>

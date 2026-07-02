@@ -507,7 +507,8 @@ export async function getPullRequests(token: string, viewerLogin: string): Promi
         reviewCount: latestReviews.length,
         commentCount:
           ((item.comments as number | undefined) ?? 0) +
-          ((prDetail.review_comments as number | undefined) ?? 0),
+          ((prDetail.review_comments as number | undefined) ?? 0) +
+          ((reviews as Record<string, unknown>[] | undefined)?.length ?? 0),
         triageQueue: triage.triageQueue,
         triageReason: triage.triageReason,
         isDraft,

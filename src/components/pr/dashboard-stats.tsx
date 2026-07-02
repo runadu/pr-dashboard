@@ -15,6 +15,19 @@ type DashboardStatsProps = {
   initialQueueCounts: TriageQueueCountMap;
 };
 
+/*
+Temporarily reverted simplified variant for reference:
+
+return (
+  <section className="rounded-2xl border border-border bg-card px-4 py-4 sm:px-6">
+    <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      ...
+    </div>
+    <div className="mt-4 flex flex-wrap gap-2">...</div>
+  </section>
+);
+*/
+
 function StatCard({
   icon,
   label,

@@ -1,7 +1,15 @@
 "use client";
 
-import { RotateCcw, Search, SlidersHorizontal } from "lucide-react";
-import { TRIAGE_QUEUE_OPTIONS } from "@/lib/triage";
+import {
+  RotateCcw,
+  Search,
+  ShieldAlert,
+  ShieldCheck,
+  SlidersHorizontal,
+  TriangleAlert,
+  UserRoundPen,
+} from "lucide-react";
+import { TRIAGE_QUEUE_DESCRIPTIONS, TRIAGE_QUEUE_LABELS, TRIAGE_QUEUE_OPTIONS } from "@/lib/triage";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
   selectFilter,
@@ -11,15 +19,26 @@ import {
   setSearchQuery,
 } from "@/store/filter-slice";
 
+const FILTER_OPTION_ICONS = {
+  all: <SlidersHorizontal className="h-4 w-4" />,
+  "needs-review": <ShieldAlert className="h-4 w-4" />,
+  "waiting-on-author": <UserRoundPen className="h-4 w-4" />,
+  "merge-blocked": <TriangleAlert className="h-4 w-4" />,
+  "ready-to-merge": <ShieldCheck className="h-4 w-4" />,
+} as const;
+
 export function FilterBar() {
   const dispatch = useAppDispatch();
   const filter = useAppSelector(selectFilter);
   const queueCounts = useAppSelector(selectQueueCounts);
   const allCount = Object.values(queueCounts).reduce((sum, count) => sum + count, 0);
   const hasActive = filter.queue !== "all" || filter.searchQuery.trim() !== "";
+  const selectedQueueLabel = filter.queue === "all" ? "" : TRIAGE_QUEUE_LABELS[filter.queue];
+  const selectedQueueDescription =
+    filter.queue === "all" ? "" : TRIAGE_QUEUE_DESCRIPTIONS[filter.queue];
 
   return (
-    <section className="rounded-2xl border border-border bg-card px-4 py-5 sm:px-6 sm:py-6">
+    <section className="bg-card mb-5">
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div>
@@ -43,12 +62,15 @@ export function FilterBar() {
                 key={option.value}
                 type="button"
                 onClick={() => dispatch(setQueue(option.value))}
-                className={`group inline-flex items-center rounded-2xl border px-4 py-2.5 text-sm font-medium transition duration-200 ${
+                className={`group inline-flex cursor-pointer items-center gap-2 rounded-2xl border px-4 py-2.5 text-sm font-medium transition duration-200 ${
                   active
                     ? "border-accent bg-accent shadow-lg shadow-black/5"
                     : "border-border bg-card hover:border-accent/30 hover:bg-surface-strong hover:shadow-lg hover:shadow-black/5 hover:text-accent"
                 }`}
               >
+                <span className={active ? "text-accent-foreground" : "text-accent"}>
+                  {FILTER_OPTION_ICONS[option.value]}
+                </span>
                 <span className={active ? "text-accent-foreground" : "text-foreground"}>
                   {option.label}
                 </span>
@@ -64,6 +86,13 @@ export function FilterBar() {
             );
           })}
         </div>
+
+        {selectedQueueDescription ? (
+          <div className="rounded-xl border border-accent/20 bg-accent-soft px-4 py-3 text-sm leading-6 text-muted">
+            <p className="font-semibold text-foreground/90">{selectedQueueLabel}</p>
+            <p className="mt-1">{selectedQueueDescription}</p>
+          </div>
+        ) : null}
 
         <div className="flex items-center gap-2">
           <div className="relative w-full">

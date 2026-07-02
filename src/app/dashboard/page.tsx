@@ -1,13 +1,13 @@
 import { redirect } from "next/navigation";
 import { Header } from "@/components/layout/header";
 import { MainLayout } from "@/components/layout/main-layout";
-import { DashboardStats } from "@/components/pr/dashboard-stats";
+// import { DashboardStats } from "@/components/pr/dashboard-stats";
 import { FilterBar } from "@/components/pr/filter-bar";
 import { List } from "@/components/pr/list";
 import { getPullRequests } from "@/lib/github";
 import { buildSessionRequiredSignInPath, redirectOnGitHubAuthError } from "@/lib/github-session";
 import { getServerAuth } from "@/lib/server-auth";
-import { getPullRequestQueueCounts } from "@/lib/triage";
+// import { getPullRequestQueueCounts } from "@/lib/triage";
 
 export default async function DashboardPage() {
   const { session, accessToken, githubLogin } = await getServerAuth();
@@ -25,7 +25,7 @@ export default async function DashboardPage() {
     throw error;
   }
 
-  const initialQueueCounts = getPullRequestQueueCounts(prs);
+  // const initialQueueCounts = getPullRequestQueueCounts(prs);
 
   const user = {
     name: session.user?.name ?? "使用者",
@@ -34,13 +34,19 @@ export default async function DashboardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen">
       <div className="mx-auto overflow-hidden border border-border bg-surface divide-y divide-border">
         <Header user={user} />
 
         <MainLayout sessionExpiresAt={session.expires}>
+          {/*
+          Simplified dashboard spacing kept for reference:
+          <div className="flex flex-col gap-4">
+          */}
           <div className="flex flex-col gap-3">
+            {/*
             <DashboardStats initialQueueCounts={initialQueueCounts} />
+            */}
             <FilterBar />
             <List initialPRs={prs} />
           </div>

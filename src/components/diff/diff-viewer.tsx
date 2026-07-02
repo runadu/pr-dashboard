@@ -82,7 +82,9 @@ export function DiffViewer({ files }: DiffViewerProps) {
     return (
       <section className="rounded-xl border border-border bg-card p-4 sm:p-5">
         <div className="flex flex-col gap-1">
-          <p className="text-xs font-medium uppercase tracking-[0.22em] text-accent">程式碼變更</p>
+          <p className="text-xs font-medium uppercase tracking-[0.22em] text-accent">
+            Code Changes
+          </p>
           <h2 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
             Diff 檢視區
           </h2>

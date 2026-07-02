@@ -4,7 +4,6 @@ import Link from "next/link";
 import {
   AlertTriangle,
   CalendarDays,
-  CircleDashed,
   ExternalLink,
   MessageSquareText,
 } from "lucide-react";
@@ -108,26 +107,28 @@ function LinkedIssueRow({ issue }: LinkedIssueRowProps) {
 
 export function LinkedIssuesPanel({ issues, errorMessage }: LinkedIssuesPanelProps) {
   return (
-    <section className="rounded-xl border border-border bg-card p-3 sm:p-4">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="min-w-0 space-y-1">
-          <p className="text-xs font-medium uppercase tracking-[0.22em] text-accent">
-            Linked Issues
+    <section className="rounded-xl border border-border bg-card">
+      <div className="px-4 py-4 sm:px-5">
+        <div className="space-y-2">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-accent">
+            Linked issues
           </p>
-          <h2 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
-            相關 issue
-          </h2>
-        </div>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <h2 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+              相關 issue
+            </h2>
 
-        <div className="text-sm font-medium text-muted-foreground">
-          <span>{issues.length}</span>
-          <span className="ml-2">筆</span>
+            <div className="flex items-center gap-2 text-sm">
+              <BaseStatusBadge label="Secondary" tone="neutral" />
+              <span className="text-muted-foreground">{issues.length} 筆</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="mt-4 sm:mt-5">
+      <div className="space-y-4 p-4 pt-0 sm:p-5 sm:pt-0">
         {errorMessage ? (
-          <div className="rounded-xl border border-warning/30 bg-warning-soft px-4 py-4">
+          <div className="rounded-xl border border-warning/30 bg-warning-soft p-4">
             <div className="flex items-start gap-3">
               <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-background text-warning">
                 <AlertTriangle className="h-4 w-4" />
@@ -139,16 +140,10 @@ export function LinkedIssuesPanel({ issues, errorMessage }: LinkedIssuesPanelPro
             </div>
           </div>
         ) : issues.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-border bg-background px-4 py-6">
+          <div className="rounded-xl border border-dashed border-border bg-background p-4">
             <div className="flex items-start gap-3">
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface text-muted">
-                <CircleDashed className="h-4 w-4" />
-              </span>
               <div className="space-y-1">
-                <p className="text-sm font-semibold text-foreground">目前沒有關聯工作項目</p>
-                <p className="text-sm leading-6 text-muted">
-                  這筆 Pull Request 目前沒有 linked issues。
-                </p>
+                <p className="text-sm leading-6 text-muted">目前沒有 linked issues</p>
               </div>
             </div>
           </div>

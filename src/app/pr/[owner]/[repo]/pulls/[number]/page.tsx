@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { ArrowLeft, CalendarDays, FolderGit2, UserRound, ExternalLink } from "lucide-react";
+import {
+  ArrowLeft,
+  CalendarDays,
+  ExternalLink,
+  FolderGit2,
+  MessageSquareText,
+  UserRound,
+} from "lucide-react";
 import { redirect } from "next/navigation";
 import { CommentBox } from "@/components/comment/comment-box";
 import { DiffViewer } from "@/components/diff/diff-viewer";
@@ -48,12 +55,12 @@ export default async function PrDetailPage({ params }: PrDetailPageProps) {
     email: session.user?.email ?? "",
     avatarUrl: session.user?.image ?? "",
   };
-  const createdAtText = new Intl.DateTimeFormat("zh-TW", {
+  const updatedAtText = new Intl.DateTimeFormat("zh-TW", {
     month: "short",
     day: "numeric",
     hour: "2-digit",
     minute: "2-digit",
-  }).format(new Date(pullRequest.createdAt));
+  }).format(new Date(pullRequest.updatedAt));
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -72,105 +79,94 @@ export default async function PrDetailPage({ params }: PrDetailPageProps) {
           </div>
           <div className="flex flex-col gap-5">
             <section className="rounded-2xl border border-border bg-card px-4 py-5 sm:px-6 sm:py-6">
-              <div className="flex flex-col gap-5">
-                <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-muted">
-                        <FolderGit2 className="h-3.5 w-3.5 shrink-0 text-accent" />
-                        <span className="truncate">
-                          {pullRequest.owner}/{pullRequest.repo}
-                        </span>
+              <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-muted">
+                      <FolderGit2 className="h-3.5 w-3.5 shrink-0 text-accent" />
+                      <span className="truncate">
+                        {pullRequest.owner}/{pullRequest.repo}
                       </span>
+                    </span>
 
-                      <span className="inline-flex items-center rounded-full bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent">
-                        #{pullRequest.number}
-                      </span>
-                    </div>
+                    <span className="inline-flex items-center rounded-full bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent">
+                      #{pullRequest.number}
+                    </span>
 
-                    <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-                      <h1 className="min-w-0 text-lg font-semibold tracking-tight text-foreground sm:text-xl">
-                        {pullRequest.title}
-                      </h1>
+                    <TriageBadge queue={pullRequest.triageQueue} />
+                  </div>
 
-                      <div className="shrink-0">
-                        <TriageBadge queue={pullRequest.triageQueue} />
-                      </div>
-                    </div>
-
-                    <p className="mt-3 line-clamp-2 text-sm leading-6 text-muted">
-                      {pullRequest.triageReason}
-                    </p>
-
-                    <div className="mt-4 flex flex-wrap gap-2 text-sm text-muted">
-                      <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1.5">
-                        <UserRound className="h-4 w-4 shrink-0 text-accent" />
-                        <span className="truncate">{pullRequest.author}</span>
-                      </span>
-
-                      <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1.5">
-                        <CalendarDays className="h-4 w-4 shrink-0 text-accent" />
-                        <span>{createdAtText}</span>
-                      </span>
-
+                  <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+                    <h1 className="min-w-0 text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+                      {pullRequest.title}
+                    </h1>
+                    <div className="shrink-0">
                       <StatusBadge status={pullRequest.status} />
                     </div>
                   </div>
 
-                  <div className="flex shrink-0 flex-col gap-3 lg:w-55 lg:items-end">
-                    <div className="grid grid-cols-2 gap-2 self-stretch">
-                      <div className="rounded-2xl border border-border bg-background px-3 py-3">
-                        <p className="text-xs font-medium text-muted">Reviews</p>
-                        <p className="mt-1 text-lg font-semibold tracking-tight text-foreground">
-                          {pullRequest.reviewCount}
-                        </p>
-                      </div>
+                  <p className="mt-3 line-clamp-2 max-w-3xl text-sm leading-6 text-muted">
+                    {pullRequest.triageReason}
+                  </p>
 
-                      <div className="rounded-2xl border border-border bg-background px-3 py-3">
-                        <p className="text-xs font-medium text-muted">Comments</p>
-                        <p className="mt-1 text-lg font-semibold tracking-tight text-foreground">
-                          {pullRequest.commentCount}
-                        </p>
-                      </div>
+                  <div className="mt-4 flex flex-wrap gap-2 text-sm text-muted">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1.5">
+                      <UserRound className="h-4 w-4 shrink-0 text-accent" />
+                      <span className="truncate">{pullRequest.author}</span>
+                    </span>
+
+                    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1.5">
+                      <CalendarDays className="h-4 w-4 shrink-0 text-accent" />
+                      <span>{updatedAtText}</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex shrink-0 flex-col gap-3 lg:w-[220px] lg:items-end">
+                  <div className="grid grid-cols-2 gap-2 self-stretch">
+                    <div className="rounded-2xl border border-border bg-background px-3 py-3">
+                      <p className="text-xs font-medium text-muted">Reviews</p>
+                      <p className="mt-1 text-lg font-semibold tracking-tight text-foreground">
+                        {pullRequest.reviewCount}
+                      </p>
                     </div>
 
-                    <Link
-                      href={pullRequest.htmlUrl}
-                      rel="noreferrer"
-                      target="_blank"
-                      className="inline-flex w-full items-center justify-between rounded-xl border border-border bg-background px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-accent/30 hover:bg-accent-soft hover:text-accent lg:w-auto lg:min-w-55"
-                    >
-                      <div className="inline-flex items-center gap-2">
-                        <span>在 GitHub 開啟</span>
-                      </div>
-                      <ExternalLink className="h-4 w-4" />
-                    </Link>
+                    <div className="rounded-2xl border border-border bg-background px-3 py-3">
+                      <p className="text-xs font-medium text-muted">Activity</p>
+                      <p className="mt-1 text-lg font-semibold tracking-tight text-foreground">
+                        {pullRequest.commentCount}
+                      </p>
+                    </div>
                   </div>
+
+                  <Link
+                    href={pullRequest.htmlUrl}
+                    rel="noreferrer"
+                    target="_blank"
+                    className="inline-flex w-full items-center justify-between rounded-xl border border-border bg-background px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-accent/30 hover:bg-accent-soft hover:text-accent lg:w-auto lg:min-w-[220px]"
+                  >
+                    <div className="inline-flex items-center gap-2">
+                      <MessageSquareText className="h-4 w-4 shrink-0" />
+                      <span>Open in GitHub</span>
+                    </div>
+                    <ExternalLink className="h-4 w-4" />
+                  </Link>
                 </div>
               </div>
             </section>
 
-            <section className="grid gap-5">
-              <div className="grid gap-5 xl:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)] xl:items-start">
-                <CommentBox
-                  eyebrow="Review thread"
-                  title="留言與回覆"
-                  // Writable version previously also passed:
-                  // placeholder="留下 review 意見、blocking issue 或 follow-up 建議..."
-                  // submitLabel="送出留言"
-                  // currentUserName={user.name}
-                  // currentUserAvatarUrl={user.avatarUrl}
-                />
-
-                <div className="xl:sticky xl:top-5">
-                  <LinkedIssuesPanel
-                    errorMessage={linkedIssuesResult.error}
-                    issues={linkedIssuesResult.issues}
-                  />
-                </div>
+            <section className="grid gap-5 xl:grid-cols-[minmax(0,1.45fr)_minmax(300px,0.55fr)] xl:items-start">
+              <div className="space-y-5">
+                <DiffViewer files={files} />
               </div>
 
-              <DiffViewer files={files} />
+              <div className="space-y-5 xl:sticky xl:top-5">
+                <CommentBox />
+                <LinkedIssuesPanel
+                  errorMessage={linkedIssuesResult.error}
+                  issues={linkedIssuesResult.issues}
+                />
+              </div>
             </section>
           </div>
         </MainLayout>

@@ -6,7 +6,6 @@ import { useParams } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import rehypeHighlight from "rehype-highlight";
 import rehypeSanitize from "rehype-sanitize";
-import { MessageSquareText } from "lucide-react";
 import { StatusBadge as BaseStatusBadge } from "@/components/ui/status-badge";
 
 type Comment = {
@@ -98,9 +97,9 @@ function CommentAvatar({ author, avatarUrl, size = "md" }: CommentAvatarProps) {
 }
 
 export function CommentBox({
-  eyebrow = "Review thread",
-  title = "Conversation",
-  emptyMessage = "目前沒有留言或 review。",
+  eyebrow = "Review timeline",
+  title = "Review timeline",
+  emptyMessage = "目前沒有 review activity。",
   loadingMessage = "Loading comments...",
 }: CommentBoxProps = {}) {
   const { owner, repo, number } = useParams<{
@@ -152,19 +151,15 @@ export function CommentBox({
             <h2 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
               {title}
             </h2>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {!isLoading && comments.length > 0 ? (
-                <span className="text-sm font-medium text-muted-foreground">
-                  {comments.length} 則對話
-                </span>
-              ) : null}
+            <div className="flex items-center gap-2 text-sm">
+              <BaseStatusBadge label="Read-only" tone="neutral" />
+              <span className="text-muted-foreground">{comments.length} 則</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="space-y-5 p-4 sm:p-5">
+      <div className="space-y-5 p-4 pt-0 sm:p-5 sm:pt-0">
         <section className="space-y-3">
           {isLoading ? (
             <div className="rounded-xl border border-border bg-background px-4 py-5 text-sm text-muted">
@@ -175,9 +170,12 @@ export function CommentBox({
               {emptyMessage}
             </div>
           ) : (
-            <ul className="relative space-y-4">
+            <ul className="relative space-y-3">
               {comments.map((comment) => (
-                <li key={comment.id} className="relative flex gap-3">
+                <li
+                  key={comment.id}
+                  className="relative flex gap-3 rounded-xl border border-border bg-background px-3 py-3"
+                >
                   <div className="relative z-10">
                     <CommentAvatar
                       author={comment.author}
@@ -186,30 +184,32 @@ export function CommentBox({
                     />
                   </div>
 
-                  <div className="min-w-0 flex-1 overflow-hidden rounded-xl border border-border bg-background shadow-xs">
-                    <div className="flex flex-wrap items-center gap-2 border-b border-border bg-surface px-4 py-3">
-                      <span className="inline-flex items-center gap-2 rounded-full bg-background px-2.5 py-1 text-sm font-semibold text-foreground">
-                        <MessageSquareText className="h-3.5 w-3.5 text-accent" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <span className="text-sm font-semibold text-foreground">
                         {comment.author}
                       </span>
                       <BaseStatusBadge
                         label={commentKindLabel(comment)}
                         tone={commentKindTone(comment)}
                       />
-                      {comment.kind === "review_comment" && comment.path ? (
-                        <span
-                          className="inline-flex max-w-full items-center truncate rounded-md border border-border bg-background px-2 py-1 font-mono text-[11px] text-muted"
-                          title={comment.path}
-                        >
-                          {comment.path}
-                        </span>
-                      ) : null}
                       <span className="text-xs text-muted">
                         {formatCommentTime(comment.createdAt)}
                       </span>
                     </div>
 
-                    <div className="prose prose-sm max-w-none px-4 py-4 text-sm leading-7 text-foreground">
+                    {comment.kind === "review_comment" && comment.path ? (
+                      <div className="mt-2">
+                        <span
+                          className="inline-flex max-w-full items-center truncate rounded-md border border-border px-2 py-1 font-mono text-[11px] text-muted"
+                          title={comment.path}
+                        >
+                          {comment.path}
+                        </span>
+                      </div>
+                    ) : null}
+
+                    <div className="prose prose-sm mt-2 max-w-none text-sm leading-7 text-foreground">
                       <ReactMarkdown rehypePlugins={[rehypeSanitize, rehypeHighlight]}>
                         {comment.body}
                       </ReactMarkdown>

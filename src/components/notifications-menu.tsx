@@ -106,7 +106,7 @@ function buildNotifications(prs: PullRequest[]): NotificationItem[] {
     notifications.push({
       id: `comments-${pr.id}`,
       title: `${pr.owner}/${pr.repo} #${pr.number}`,
-      body: `${pr.commentCount} 則留言需要查看，適合直接進入 review workspace。`,
+      body: `${pr.commentCount} 筆 review activity 需要查看，適合直接進入 review workspace。`,
       kind: "activity",
       href: `/pr/${pr.owner}/${pr.repo}/pulls/${pr.number}`,
       ctaLabel: "打開 PR",
