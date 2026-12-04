@@ -8,6 +8,7 @@ export function GitHubAppProvider(
     id: "github",
     name: "GitHub",
     type: "oauth",
+    issuer: "https://github.com/login/oauth",
     authorization: {
       url: "https://github.com/login/oauth/authorize",
     },
